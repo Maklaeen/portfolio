@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mark Glean portfolio website showcasing Flutter and Laravel development projects.">
+    <title>Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkR4j8KU1KQp1Q+Nc+1lYdLlwW8l2R7f7Q8g==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page-glow glow-left"></div>
+    <div class="page-glow glow-right"></div>
+
+    <header class="site-header" id="top">
+        <nav class="navbar container">
+            <a class="brand" href="#home">MG</a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+            </button>
+            <div class="nav-links" id="nav-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#projects">Projects</a>
+                <a href="#skills">Skills</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero section" id="home">
+            <div class="container hero-grid">
+                <div class="hero-copy reveal">
+                    <p class="eyebrow">Personal Portfolio</p>
+                    <h1>Mark Glean</h1>
+                    <p class="hero-title">IT Graduate <span class="accent">|</span> Flutter &amp; Laravel Developer</p>
+                    <p class="hero-tagline">Building mobile and web solutions</p>
+                    <p class="typing-line">Focused on <span id="typing-text"></span><span class="cursor">|</span></p>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary" id="download-cv" type="button">Download CV</button>
+                        <a class="btn btn-secondary" href="#projects">View Projects</a>
+                    </div>
+                </div>
+                <div class="hero-card reveal reveal-delay">
+                    <div class="hero-card-inner">
+                        <p class="hero-card-label">Core Stack</p>
+                        <ul>
+                            <li><span>01</span> Flutter applications with polished UX</li>
+                            <li><span>02</span> Laravel backends and APIs</li>
+                            <li><span>03</span> Supabase integrations and CRUD flows</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="about section" id="about">
+            <div class="container section-shell reveal">
+                <div class="section-heading">
+                    <p class="eyebrow">About</p>
+                    <h2>Designing reliable digital experiences</h2>
+                </div>
+                <div class="about-grid">
+                    <div>
+                        <p>
+                            I am an IT graduate with a strong interest in building practical software that solves real workflow problems.
+                            My work focuses on mobile and web development, combining clean interfaces with maintainable backend logic.
+                        </p>
+                        <p>
+                            I enjoy creating responsive applications, streamlining data-driven processes, and delivering solutions that are
+                            straightforward for users and scalable for teams.
+                        </p>
+                    </div>
+                    <div class="about-skills">
+                        <span>Flutter</span>
+                        <span>Laravel</span>
+                        <span>Supabase</span>
+                        <span>JavaScript</span>
+                        <span>HTML</span>
+                        <span>CSS</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="projects section" id="projects">
+            <div class="container">
+                <div class="section-heading reveal">
+                    <p class="eyebrow">Projects</p>
+                    <h2>Selected work</h2>
+                </div>
+                <div class="projects-grid">
+                    <article class="project-card reveal">
+                        <div class="project-card-top">
+                            <span class="project-index">01</span>
+                            <h3>HandyTayo</h3>
+                            <p>A handyman service management system built to simplify service requests, job tracking, and coordination between clients and workers.</p>
+                        </div>
+                        <div class="project-meta">
+                            <span>Laravel</span>
+                            <span>JavaScript</span>
+                            <span>MySQL</span>
+                        </div>
+                        <div class="project-actions">
+                            <a class="btn btn-secondary" href="#contact">View Project</a>
+                            <a class="btn btn-ghost" href="https://github.com" target="_blank" rel="noreferrer">GitHub</a>
+                        </div>
+                    </article>
+
+                    <article class="project-card reveal reveal-delay">
+                        <div class="project-card-top">
+                            <span class="project-index">02</span>
+                            <h3>Car Rental Transaction Processing System</h3>
+                            <p>A transaction-focused rental platform for handling bookings, vehicle records, customer data, and payment-related workflows.</p>
+                        </div>
+                        <div class="project-meta">
+                            <span>Laravel</span>
+                            <span>HTML</span>
+                            <span>CSS</span>
+                        </div>
+                        <div class="project-actions">
+                            <a class="btn btn-secondary" href="#contact">View Project</a>
+                            <a class="btn btn-ghost" href="https://github.com" target="_blank" rel="noreferrer">GitHub</a>
+                        </div>
+                    </article>
+
+                    <article class="project-card reveal">
+                        <div class="project-card-top">
+                            <span class="project-index">03</span>
+                            <h3>Flutter CRUD App with Supabase</h3>
+                            <p>A mobile CRUD application that demonstrates authentication, realtime data handling, and a clean Flutter user experience powered by Supabase.</p>
+                        </div>
+                        <div class="project-meta">
+                            <span>Flutter</span>
+                            <span>Supabase</span>
+                            <span>Dart</span>
+                        </div>
+                        <div class="project-actions">
+                            <a class="btn btn-secondary" href="#contact">View Project</a>
+                            <a class="btn btn-ghost" href="https://github.com" target="_blank" rel="noreferrer">GitHub</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="skills section" id="skills">
+            <div class="container section-shell reveal">
+                <div class="section-heading">
+                    <p class="eyebrow">Skills</p>
+                    <h2>Tools I work with</h2>
+                </div>
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <div class="skill-head">
+                            <div class="skill-icon"><i class="fa-brands fa-flutter"></i></div>
+                            <div>
+                                <h3>Flutter</h3>
+                                <p>Mobile app development</p>
+                            </div>
+                        </div>
+                        <div class="progress"><span style="width: 90%"></span></div>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="skill-head">
+                            <div class="skill-icon"><i class="fa-brands fa-laravel"></i></div>
+                            <div>
+                                <h3>Laravel</h3>
+                                <p>Backend systems and APIs</p>
+                            </div>
+                        </div>
+                        <div class="progress"><span style="width: 88%"></span></div>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="skill-head">
+                            <div class="skill-icon"><i class="fa-solid fa-database"></i></div>
+                            <div>
+                                <h3>Supabase</h3>
+                                <p>Realtime backend services</p>
+                            </div>
+                        </div>
+                        <div class="progress"><span style="width: 82%"></span></div>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="skill-head">
+                            <div class="skill-icon"><i class="fa-brands fa-js"></i></div>
+                            <div>
+                                <h3>JavaScript</h3>
+                                <p>Interactive frontend behavior</p>
+                            </div>
+                        </div>
+                        <div class="progress"><span style="width: 84%"></span></div>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="skill-head">
+                            <div class="skill-icon"><i class="fa-brands fa-html5"></i></div>
+                            <div>
+                                <h3>HTML</h3>
+                                <p>Semantic page structure</p>
+                            </div>
+                        </div>
+                        <div class="progress"><span style="width: 92%"></span></div>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="skill-head">
+                            <div class="skill-icon"><i class="fa-brands fa-css3-alt"></i></div>
+                            <div>
+                                <h3>CSS</h3>
+                                <p>Responsive UI styling</p>
+                            </div>
+                        </div>
+                        <div class="progress"><span style="width: 89%"></span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact section" id="contact">
+            <div class="container contact-grid">
+                <div class="contact-copy reveal">
+                    <div class="section-heading">
+                        <p class="eyebrow">Contact</p>
+                        <h2>Let’s build something useful</h2>
+                    </div>
+                    <p>If you need a developer for mobile or web solutions, feel free to reach out through the form or the links below.</p>
+                    <div class="contact-list">
+                        <a href="mailto:markglean.dev@email.com"><i class="fa-solid fa-envelope"></i> markglean.dev@email.com</a>
+                        <a href="https://github.com" target="_blank" rel="noreferrer"><i class="fa-brands fa-github"></i> github.com/markglean</a>
+                        <a href="https://linkedin.com" target="_blank" rel="noreferrer"><i class="fa-brands fa-linkedin"></i> linkedin.com/in/markglean</a>
+                    </div>
+                </div>
+
+                <form class="contact-form reveal reveal-delay">
+                    <label>
+                        Name
+                        <input type="text" name="name" placeholder="Your name" required>
+                    </label>
+                    <label>
+                        Email
+                        <input type="email" name="email" placeholder="Your email" required>
+                    </label>
+                    <label>
+                        Message
+                        <textarea name="message" rows="5" placeholder="Tell me about your project" required></textarea>
+                    </label>
+                    <button class="btn btn-primary" type="submit">Send Message</button>
+                    <p class="form-note" id="form-note" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <button class="back-to-top" type="button" aria-label="Back to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
