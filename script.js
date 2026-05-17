@@ -9,6 +9,8 @@ const formNote = document.getElementById('form-note');
 const revealItems = document.querySelectorAll('.reveal');
 const downloadCvButton = document.getElementById('download-cv');
 
+const header = document.querySelector('.site-header');
+
 const typingPhrases = [
     'cross-platform mobile apps.',
     'clean Laravel backends.',
@@ -27,38 +29,45 @@ if (navToggle && navLinks) {
     });
 
     navItems.forEach((item) => {
-        item.addEventListener('click', () => {
+        item.addEventListener('click', (e) => {
+            // smooth scroll with offset to account for sticky header
+            const href = item.getAttribute('href');
+            if (href && href.startsWith('#')) {
+                e.preventDefault();
+                navLinks.classList.remove('open');
+                navToggle.setAttribute('aria-expanded', 'false');
+                const target = document.querySelector(href);
+                if (target) {
+                    const headerOffset = header ? header.offsetHeight + 12 : 84;
+                    const top = target.getBoundingClientRect().top + window.scrollY - headerOffset;
+                    window.scrollTo({ top, behavior: 'smooth' });
+                }
+                return;
+            }
+
             navLinks.classList.remove('open');
             navToggle.setAttribute('aria-expanded', 'false');
         });
     });
 }
 
-const setActiveNavLink = () => {
-    const scrollPosition = window.scrollY + 140;
-
-    sections.forEach((section) => {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.offsetHeight;
-        const id = section.getAttribute('id');
+// Use IntersectionObserver for active nav link to improve accuracy
+const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+        const id = entry.target.getAttribute('id');
         const link = document.querySelector(`.nav-links a[href="#${id}"]`);
-
-        if (!link) {
-            return;
-        }
-
-        if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+        if (!link) return;
+        if (entry.isIntersecting) {
             navItems.forEach((item) => item.classList.remove('active'));
             link.classList.add('active');
         }
     });
-};
+}, { threshold: 0.5 });
+
+sections.forEach((s) => sectionObserver.observe(s));
 
 const updateBackToTopVisibility = () => {
-    if (!backToTopButton) {
-        return;
-    }
-
+    if (!backToTopButton) return;
     backToTopButton.classList.toggle('visible', window.scrollY > 420);
 };
 
@@ -96,21 +105,13 @@ const typeText = () => {
 
 const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-        }
+        if (entry.isIntersecting) entry.target.classList.add('visible');
     });
-}, {
-    threshold: 0.18,
-    rootMargin: '0px 0px -40px 0px'
-});
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
 revealItems.forEach((item) => revealObserver.observe(item));
 
-window.addEventListener('scroll', () => {
-    setActiveNavLink();
-    updateBackToTopVisibility();
-});
+window.addEventListener('scroll', () => updateBackToTopVisibility());
 
 if (backToTopButton) {
     backToTopButton.addEventListener('click', () => {
@@ -119,10 +120,31 @@ if (backToTopButton) {
 }
 
 if (contactForm && formNote) {
-    contactForm.addEventListener('submit', (event) => {
+    contactForm.addEventListener('submit', async (event) => {
         event.preventDefault();
-        formNote.textContent = 'Message ready to send. Connect this form to your preferred email or backend service.';
-        contactForm.reset();
+        formNote.textContent = 'Sending message...';
+        const formData = new FormData(contactForm);
+        const payload = {
+            name: formData.get('name'),
+            email: formData.get('email'),
+            message: formData.get('message')
+        };
+
+        try {
+            const res = await fetch('/send', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            if (!res.ok) throw new Error('Server error');
+            const json = await res.json();
+            formNote.textContent = json.message || 'Message sent — thanks!';
+            contactForm.reset();
+        } catch (err) {
+            formNote.textContent = 'Could not send message. If you are running locally, see README for the backend example.';
+            console.error(err);
+        }
     });
 }
 
@@ -166,6 +188,5 @@ if (downloadCvButton) {
     });
 }
 
-setActiveNavLink();
 updateBackToTopVisibility();
 typeText();

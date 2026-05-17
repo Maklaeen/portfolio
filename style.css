@@ -575,6 +575,88 @@ textarea {
     }
 }
 
+/* Additional layout and icon styles */
+/* Hero image (profile cutout) */
+.hero-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 320px;
+}
+
+.hero-image-inner {
+    border-radius: var(--radius-lg);
+    overflow: visible;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.profile-cutout {
+    border-radius: 28px;
+    width: 100%;
+    max-width: 360px;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    clip-path: polygon(10% 0%, 100% 0%, 86% 100%, 0% 100%);
+    box-shadow: 0 18px 40px rgba(2, 7, 12, 0.6);
+    border: 1px solid rgba(255,255,255,0.03);
+}
+
+.visually-hidden { position: absolute !important; height: 1px; width: 1px; overflow: hidden; clip: rect(1px, 1px, 1px, 1px); white-space: nowrap; }
+
+.about-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    align-items: center;
+}
+
+.about-skills .skill-badge {
+    display: inline-flex;
+    gap: 0.6rem;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(148, 163, 184, 0.12);
+    border-radius: 999px;
+    padding: 0.5rem 0.9rem;
+}
+
+.about-skills .skill-badge img {
+    width: 22px;
+    height: 22px;
+    display: block;
+}
+
+.about-skills .skill-badge span {
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.project-meta span {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    border-radius: 999px;
+    color: var(--text-muted);
+    padding: 0.7rem 1rem;
+}
+
+.skill-icon {
+    align-items: center;
+    background: rgba(114, 240, 195, 0.06);
+    border: 1px solid rgba(114, 240, 195, 0.08);
+    border-radius: 14px;
+    display: inline-flex;
+    height: 54px;
+    justify-content: center;
+    width: 54px;
+}
+
+.skill-icon img { width: 36px; height: 36px; display: block; }
+
 @media (max-width: 960px) {
     .hero-grid,
     .about-grid,
